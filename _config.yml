@@ -37,6 +37,7 @@ excerpt_separator: <!-- more -->
 # The following is a list of files to exclude from inclusion in the
 # generated gh-pages website.
 exclude :
+  - AGENTS.md
   - README.md
   - version.txt
   - Gemfile

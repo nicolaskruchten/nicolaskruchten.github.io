@@ -40,6 +40,26 @@ home or paginated listing, relevant tag pages and `rss.xml` in `_site/`.
   RSS skip this rewrite. Use absolute HTTPS URLs for external destinations
   and assets in RSS excerpts that need to work outside the site.
 
+## New-post checklist
+
+- [ ] Choose the publication date and a stable slug. Create
+  `_posts/YYYY-MM-DD-slug.md` and check that `/content/YYYY/MM/slug/` is free.
+- [ ] Set `title` and `layout: post`. For a teaser linking to work published
+  elsewhere, use `layout: redirect` and set `dest` to the full URL.
+- [ ] Put the primary tag first in `tags` to choose related posts. Check
+  spelling against existing tag pages and add a page for each new tag.
+- [ ] Write a standalone teaser followed by `<!-- more -->` on its own line.
+- [ ] Save new images in `images/<slug>/`. Set `image` for the lead image
+  or thumbnail. For video, supply both a thumbnail and the bare `youtube` ID.
+- [ ] Add `github: owner/repo`, inline slide embeds after the teaser, or
+  `mathjax: true` as needed. Check that lead media appears only once.
+- [ ] Run `bundle exec jekyll serve` with the Ruby setup above. Check the
+  permalink or redirect, listing thumbnail and excerpt, tag pages and RSS.
+  Test links and embeds, including sibling Pages sites on the live domain.
+- [ ] Review `git status --short` for missing assets or tag pages. When
+  asked to publish, commit the source, push to `master` and verify the
+  live permalink after GitHub Pages finishes building.
+
 ## Writing posts
 
 Prefer `_posts/YYYY-MM-DD-lowercase-slug.md` (Kramdown). Older HTML posts

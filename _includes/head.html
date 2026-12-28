@@ -33,31 +33,65 @@
           (function () {
             var root = document.documentElement;
             var system = window.matchMedia('(prefers-color-scheme: dark)');
-            var choice;
-            try { choice = localStorage.getItem('blog-theme'); } catch (error) {}
+            var choice = 'system';
+            var picker, toggle, options;
+            try {
+              var saved = localStorage.getItem('blog-theme');
+              if (saved === 'light' || saved === 'dark') choice = saved;
+            } catch (error) {}
 
             function applyTheme() {
-              var dark = choice ? choice === 'dark' : system.matches;
-              root.dataset.theme = dark ? 'dark' : 'light';
-              var button = document.getElementById('theme-toggle');
-              if (button) {
-                button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
-                button.setAttribute('aria-label', button.title);
-                button.hidden = false;
-              }
+              var mode = choice === 'system' ? (system.matches ? 'dark' : 'light') : choice;
+              root.dataset.theme = mode;
+              if (!picker) return;
+              toggle.title = 'Appearance (' + (choice === 'system' ? 'system, ' : '') + mode + ')';
+              toggle.setAttribute('aria-label', toggle.title);
+              options.querySelectorAll('button').forEach(function (button) {
+                button.setAttribute('aria-pressed', button.dataset.choice === choice);
+              });
             }
 
             applyTheme();
             system.addEventListener('change', applyTheme);
             document.addEventListener('DOMContentLoaded', function () {
-              var button = document.getElementById('theme-toggle');
-              if (!button) return;
+              picker = document.getElementById('theme-picker');
+              if (!picker) return;
+              toggle = document.getElementById('theme-toggle');
+              options = document.getElementById('theme-options');
               applyTheme();
-              button.addEventListener('click', function () {
-                choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
-                applyTheme();
-                try { localStorage.setItem('blog-theme', choice); } catch (error) {}
+              picker.hidden = false;
+
+              function setOpen(open) {
+                options.hidden = !open;
+                toggle.setAttribute('aria-expanded', open);
+              }
+
+              toggle.addEventListener('click', function () {
+                setOpen(options.hidden);
               });
+              options.addEventListener('click', function (event) {
+                var button = event.target.closest('button');
+                if (!button) return;
+                choice = button.dataset.choice;
+                try {
+                  if (choice === 'system') localStorage.removeItem('blog-theme');
+                  else localStorage.setItem('blog-theme', choice);
+                } catch (error) {}
+                applyTheme();
+                setOpen(false);
+                toggle.focus();
+              });
+              picker.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                  setOpen(false);
+                  toggle.focus();
+                }
+              });
+              function closeOutside(event) {
+                if (!picker.contains(event.target)) setOpen(false);
+              }
+              document.addEventListener('click', closeOutside);
+              document.addEventListener('focusin', closeOutside);
             });
           })();
         </script>

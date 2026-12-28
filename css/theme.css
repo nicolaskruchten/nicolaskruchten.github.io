@@ -1,5 +1,39 @@
-#theme-toggle {
+#theme-picker {
   float: right;
+  position: relative;
+}
+
+#theme-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1000;
+  width: 132px;
+  padding: 4px;
+  background: var(--surface, white);
+  border: 1px solid var(--border, #ddd);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+#theme-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+}
+
+#theme-options button[aria-pressed="false"] .icon-ok {
+  visibility: hidden;
+}
+
+#theme-toggle {
   width: 40px;
   height: 40px;
   padding: 0;
@@ -10,13 +44,16 @@
   font-size: 18px;
 }
 
+#theme-options button:hover,
+#theme-options button:focus-visible,
+#theme-toggle[aria-expanded="true"],
 #theme-toggle:hover,
 #theme-toggle:focus-visible {
   background: rgba(128, 128, 128, 0.18);
 }
 
-[data-theme="light"] #theme-toggle .icon-sun,
-[data-theme="dark"] #theme-toggle .icon-moon {
+[data-theme="light"] #theme-toggle .icon-moon,
+[data-theme="dark"] #theme-toggle .icon-sun {
   display: none;
 }
 
@@ -42,14 +79,14 @@ html[data-theme="dark"] {
   color: var(--text);
 }
 
-[data-theme="dark"] a { color: #FF5033; }
+[data-theme="dark"] a { color: #80c7ff; }
 [data-theme="dark"] h2 a { color: inherit; }
 [data-theme="dark"] .postmeta,
 [data-theme="dark"] .postmeta a,
 [data-theme="dark"] .muted,
 [data-theme="dark"] blockquote small { color: var(--muted); }
 [data-theme="dark"] a:hover,
-[data-theme="dark"] a:focus { color: #FF5033; }
+[data-theme="dark"] a:focus { color: #badeff; }
 
 [data-theme="dark"] .navbar-inner,
 [data-theme="dark"] .dropdown-menu,

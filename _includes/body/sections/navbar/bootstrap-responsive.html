@@ -9,10 +9,20 @@
 						<span class="icon-bar"></span>
 						<span class="icon-bar"></span>
 					</a>
-					<button type="button" id="theme-toggle" hidden>
-						<i class="icon-moon" aria-hidden="true"></i>
-						<i class="icon-sun" aria-hidden="true"></i>
-					</button>
+					<div id="theme-picker" hidden>
+						<button type="button" id="theme-toggle" aria-expanded="false" aria-controls="theme-options">
+							<i class="icon-moon" aria-hidden="true"></i>
+							<i class="icon-sun" aria-hidden="true"></i>
+						</button>
+						<div id="theme-options" role="group" aria-label="Appearance" hidden>
+							{% assign themes = "System,Light,Dark" | split: "," %}
+							{% for theme in themes %}
+								<button type="button" data-choice="{{ theme | downcase }}">
+									{{ theme }}<i class="icon-ok" aria-hidden="true"></i>
+								</button>
+							{% endfor %}
+						</div>
+					</div>
 					{% include body/sections/navbar/brand.html %}
 					<div class="nav-collapse collapse">
 						{% include body/sections/navbar/dropdowns.html %}

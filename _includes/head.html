@@ -29,6 +29,38 @@
         {% endif %}
 
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+          (function () {
+            var root = document.documentElement;
+            var system = window.matchMedia('(prefers-color-scheme: dark)');
+            var choice;
+            try { choice = localStorage.getItem('blog-theme'); } catch (error) {}
+
+            function applyTheme() {
+              var dark = choice ? choice === 'dark' : system.matches;
+              root.dataset.theme = dark ? 'dark' : 'light';
+              var button = document.getElementById('theme-toggle');
+              if (button) {
+                button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+                button.setAttribute('aria-label', button.title);
+                button.hidden = false;
+              }
+            }
+
+            applyTheme();
+            system.addEventListener('change', applyTheme);
+            document.addEventListener('DOMContentLoaded', function () {
+              var button = document.getElementById('theme-toggle');
+              if (!button) return;
+              applyTheme();
+              button.addEventListener('click', function () {
+                choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                applyTheme();
+                try { localStorage.setItem('blog-theme', choice); } catch (error) {}
+              });
+            });
+          })();
+        </script>
         <link href="{{ site.url }}/css/bundle.css" rel="stylesheet" media="screen">
         <link href='https://fonts.googleapis.com/css?family=Open+Sans:400' rel='stylesheet' type='text/css'>
         {% if site.rss.enabled %}
